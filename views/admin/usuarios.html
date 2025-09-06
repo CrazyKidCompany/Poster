@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🍬 Gestión de Usuarios</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffe6f0, #fff5cc);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    h2 {
+      font-weight: bold;
+      color: #ff4081;
+      text-shadow: 1px 1px #fff;
+    }
+    .card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background-color: #ffffffcc;
+    }
+    /* 🍭 Tabla estilo dulce */
+    .table {
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 0;
+      background-color: #fffafc;
+      border: 3px solid #ffb6c1;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    thead th {
+      background: linear-gradient(135deg, #ff80ab, #ffcc80);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 15px;
+      border-bottom: 3px solid #ffb6c1;
+      font-size: 1rem;
+    }
+    tbody tr {
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #fff0f6;
+    }
+    tbody tr:hover {
+      background: #ffe6eb;
+      transform: scale(1.02);
+      box-shadow: inset 0 0 10px rgba(255,182,193,0.5);
+    }
+    td {
+      text-align: center;
+      vertical-align: middle;
+      padding: 12px;
+      position: relative;
+    }
+    td::after {
+      content: "✨";
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      right: 8px;
+      bottom: 5px;
+      font-size: 0.8rem;
+    }
+    td:hover::after {
+      opacity: 1;
+    }
+    /* 🍬 Botones estilo gomita */
+    .btn-primary {
+      background-color: #ff80ab;
+      border-color: #ff80ab;
+      border-radius: 20px;
+      padding: 6px 14px;
+    }
+    .btn-primary:hover {
+      background-color: #ff4081;
+      border-color: #ff4081;
+    }
+    .btn-warning {
+      background-color: #ffd54f;
+      border: none;
+      border-radius: 20px;
+    }
+    .btn-warning:hover {
+      background-color: #ffca28;
+    }
+    .btn-danger {
+      background: linear-gradient(45deg, #ff8a80, #ff5252);
+      border: none;
+      border-radius: 20px;
+    }
+    .btn-danger:hover {
+      background: linear-gradient(45deg, #ff5252, #e53935);
+    }
+    .shadow-btn {
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+    /* 🍭 Paginación */
+    .pagination .page-link {
+      color: #ff4081;
+      border-radius: 50%;
+      margin: 0 3px;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .pagination .active .page-link {
+      background-color: #ff4081;
+      border-color: #ff4081;
+      color: #fff;
+    }
+    /* 🍬 Buscador */
+    .search-box input {
+      border-radius: 15px;
+      border: 2px solid #ff80ab;
+      padding: 8px 12px;
+    }
+    /* Navbar personalizada */
+    .navbar-custom {
+      background: linear-gradient(90deg, #ff6f61, #ffb6b9);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    .navbar-brand {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white !important;
+    }
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: white !important;
+      transition: 0.3s;
+    }
+    .navbar-nav .nav-link:hover {
+      background: rgba(255,255,255,0.2);
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+    .navbar-text {
+      font-weight: bold;
+      color: #fff !important;
+    }
+    .btn-logout {
+      border: 2px solid white;
+      color: white;
+      font-weight: bold;
+      border-radius: 30px;
+      padding: 6px 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    .btn-logout:hover {
+      background: white;
+      color: #ff6f61;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+    }
+    footer {
+      background: linear-gradient(90deg, #f8d7da 0%, #fff5f5 100%);
+      border-top: 2px solid #f5c2c7;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      margin-top: auto;
+    }
+    footer div {
+      font-size: 0.95rem;
+      color: #842029;
+    }
+    footer a {
+      color: #842029;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover {
+      color: #dc3545;
+      text-decoration: underline;
+    }
+
+    /* ======== SCROLLBAR ======== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff80ab, #ff4081);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #f50057, #c51162);
+}
+  </style>
+</head>
+<body class="p-4">
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-custom mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">🎛️ Crazy Kid Admin</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin" aria-controls="navbarAdmin" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarAdmin">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link text-white" href="inventario.html">📦 Inventario</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="productos.html">🧁 Productos</a></li>
+          <li class="nav-item"><a class="nav-link text-white active" href="categorias.html">📂 Categorías</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="usuarios.html">👥 Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="movimientos.html">📤 Movimientos</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="ordenes.html">👜 Ordenes</a></li>
+      </ul>
+      <span class="navbar-text me-3 text-white">👤 Administrador</span>
+        <a href="../../index.html" class="btn btn-outline-light btn-sm">Volver</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="container py-4">
+  <h2 class="mb-4 text-center">👥 Gestión de Usuarios</h2>
+
+  <div class="card p-4 mb-4">
+    <!-- Buscador -->
+    <form class="d-flex search-box mb-3 justify-content-end">
+      <input type="text" class="form-control w-25 me-2"
+             placeholder="🔍 Buscar por nombre, apellido o correo">
+      <button type="submit" class="btn btn-primary shadow-btn">Buscar</button>
+      <a href="#" class="btn btn-outline-secondary ms-2">Limpiar</a>
+    </form>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover shadow-sm">
+        <thead>
+          <tr>
+            <th>🆔 ID</th>
+            <th>👤 Nombre</th>
+            <th>📧 Correo</th>
+            <th>📱 Teléfono</th>
+            <th>⭐ Rol</th>
+            <th>📅 Último ingreso</th>
+            <th>⚙️ Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Juan Pérez</td>
+            <td>juan@example.com</td>
+            <td>987654321</td>
+            <td>Administrador</td>
+            <td>02/09/2025 15:20</td>
+            <td class="d-flex gap-2 justify-content-center">
+              <button class="btn btn-warning btn-sm shadow-btn">Cambiar a Cliente</button>
+              <button class="btn btn-danger btn-sm shadow-btn">Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Ana López</td>
+            <td>ana@example.com</td>
+            <td>912345678</td>
+            <td>Cliente</td>
+            <td>Nunca</td>
+            <td class="d-flex gap-2 justify-content-center">
+              <button class="btn btn-warning btn-sm shadow-btn">Cambiar a Admin</button>
+              <button class="btn btn-danger btn-sm shadow-btn">Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Carlos Ruiz</td>
+            <td>carlos@example.com</td>
+            <td>923456789</td>
+            <td>Cliente</td>
+            <td>01/09/2025 09:00</td>
+            <td class="d-flex gap-2 justify-content-center">
+              <button class="btn btn-warning btn-sm shadow-btn">Cambiar a Admin</button>
+              <button class="btn btn-danger btn-sm shadow-btn">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    <nav aria-label="Paginación de usuarios" class="mt-4">
+      <ul class="pagination justify-content-center">
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center py-3">
+  <div>
+    Crazy Kid Admin &copy; 2025 — Todos los derechos reservados |
+    <a href="/Crazy_Kid/views/admins/admin_ayuda.php">Ayuda</a> ·
+    <a href="/Crazy_Kid/views/admins/admin_privacidad.php">Privacidad</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

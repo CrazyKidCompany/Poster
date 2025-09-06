@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster Crazy Kid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #ffe6f9, #fddde6);
+      background-size: 300% 300%;
+      animation: gradientBG 12s ease infinite;
+      margin: 0;
+      color: #333;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ======== SCROLLBAR ======== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff80ab, #ff4081);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #f50057, #c51162);
+}
+
+    .poster {
+      background-color: #ffffff;
+      border-radius: 30px;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+      padding: 50px;
+      margin: 60px auto;
+      max-width: 1200px;
+      transition: transform 0.3s ease;
+    }
+
+    .poster:hover {
+      transform: scale(1.01);
+    }
+
+    /* 🎨 Crazy Kid estilo */
+    h1.title-crazy {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      color: #d63384;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      font-weight: 700;
+      color: #d63384;
+      margin-top: 20px;
+      border-bottom: 3px solid #ffc2d4;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    p, li {
+      color: #555;
+      font-size: 1.05rem;
+    }
+
+    .highlight {
+      color: #ff2e63;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Tarjetas módulos */
+    .card-module {
+      background: linear-gradient(145deg, #fff7fb, #ffe9f0);
+      border: none;
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card-module:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-module li {
+      margin: 6px 0;
+    }
+
+    .card-module li::before {
+      margin-right: 5px;
+    }
+
+    .modules li::before {
+      content: "🛠️ ";
+    }
+
+    .user-modules li::before {
+      content: "🍭 ";
+    }
+
+    .logo img {
+      width: 140px;
+      height: auto;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: rotate(-5deg) scale(1.15);
+    }
+
+    .qr-section img {
+      border: 4px solid #ffb6c1;
+      border-radius: 20px;
+      padding: 8px;
+      background: #fff;
+      width: 160px;
+      transition: transform 0.3s ease;
+    }
+
+    .qr-section img:hover {
+      transform: scale(1.1);
+    }
+
+    footer {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444;
+      margin-top: 30px;
+      border-top: 2px dashed #ffb6c1;
+      padding-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="poster row align-items-center">
+
+    <!-- Sección izquierda -->
+    <div class="col-md-6 mb-4">
+      <h2>🎯 Objetivo del Proyecto</h2>
+      <p>Desarrollar un software para la gestión y venta de <strong>dulces en línea</strong>, ofreciendo una experiencia divertida y atractiva para los usuarios.</p>
+
+      <h2>📦 Módulos</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card-module">
+            <ul class="modules list-unstyled">
+              <li>Inventario</li>
+              <li>Productos</li>
+              <li>Categorías</li>
+              <li>Usuarios</li>
+              <li>Movimientos</li>
+              <li>Órdenes</li>
+              <li class="mt-2"><a href="views/admin/inventario.html" class="fw-bold highlight">🌟 Vista Admin</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card-module">
+            <ul class="user-modules list-unstyled">
+              <li>Perfil</li>
+              <li>Historial</li>
+              <li>Carrito</li>
+              <li>Reseñas</li>
+              <li>Soporte</li>
+              <li>Favoritos</li>
+              <li class="mt-2"><a href="views/usuario/inicial.html" class="fw-bold highlight">🍬 Vista Usuario</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-4">
+        🌐 <a href="https://github.com/CrazyKidCompany/Poster" target="_blank" class="text-decoration-none fw-bold highlight">www.GitHub.com</a>
+      </p>
+    </div>
+
+    <!-- Sección derecha -->
+    <div class="col-md-6 text-center">
+      <!-- ✅ Nuevo estilo aplicado -->
+      <h1 class="title-crazy">Crazy Kid</h1>
+      <div class="my-3 logo">
+        <img src="img/logo.png" alt="logo crazy kid">
+      </div>
+
+      <h2>💻 Tecnologías</h2>
+      <ul class="tech list-unstyled">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>PHP</li>
+        <li>MySQL</li>
+        <li>Bootstrap</li>
+        <li>JavaScript</li>
+      </ul>
+
+      <!-- Sección QR lado a lado responsiva -->
+      <div class="row justify-content-center g-4 mt-4">
+        <div class="col-12 col-sm-6 col-md-5 text-center">
+          <div class="qr-section">
+            <img src="img/CrazyKid.png" alt="QR Tienda" class="img-fluid">
+            <p class="mt-2">📲 Escanea para visitar la tienda</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-5 text-center">
+          <div class="qr-section">
+            <img src="img/Documentacion.png" alt="QR Documentación" class="img-fluid">
+            <p class="mt-2">📑 Escanea para ver la documentación</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center">
+        Autores: <strong>Juan Sebastian Fandiño Gil</strong> y <strong>Oscar Julian Lagos Ramirez</strong>
+      </footer>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

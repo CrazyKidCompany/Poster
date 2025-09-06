@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Categorías - Crazy Kid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffe6f0, #fff5cc);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    h1 {
+      font-weight: bold;
+      color: #ff4081;
+      text-shadow: 1px 1px #fff;
+    }
+    .card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card-header {
+      font-weight: bold;
+    }
+    .btn-success {
+      background-color: #ff80ab;
+      border-color: #ff80ab;
+    }
+    .btn-success:hover {
+      background-color: #ff4081;
+      border-color: #ff4081;
+    }
+    .btn-warning {
+      background-color: #ffd54f;
+      border: none;
+      color: #6d4c41;
+    }
+    .btn-warning:hover {
+      background-color: #ffca28;
+    }
+    .btn-danger {
+      background-color: #e57373;
+      border: none;
+    }
+    .btn-danger:hover {
+      background-color: #ef5350;
+    }
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    thead {
+      background: #ff80ab !important;
+      color: white;
+    }
+
+    /* ======== SCROLLBAR ======== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff80ab, #ff4081);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #f50057, #c51162);
+}
+  </style>
+</head>
+<body class="p-4">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(90deg, #ff6f61, #ffb6b9); border-radius: 10px;">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">🎛️ Crazy Kid Admin</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarAdmin">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link text-white" href="inventario.html">📦 Inventario</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="productos.html">🧁 Productos</a></li>
+          <li class="nav-item"><a class="nav-link text-white active" href="categorias.html">📂 Categorías</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="usuarios.html">👥 Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="movimientos.html">📤 Movimientos</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="ordenes.html">👜 Ordenes</a></li>
+        </ul>
+        <span class="navbar-text me-3 text-white">👤 Administrador</span>
+        <a href="../../index.html" class="btn btn-outline-light btn-sm">Volver</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <div class="container py-5">
+    <h1 class="mb-4 text-center">🗂️ Administrar Categorías</h1>
+
+    <!-- Agregar Categoría -->
+    <div class="card mb-5">
+      <div class="card-header text-white" style="background-color:#ff80ab;">Agregar nueva categoría</div>
+      <div class="card-body" style="background: #ffffffc9;">
+        <form>
+          <div class="mb-3">
+            <label class="form-label" style="color:#ff4081;">Nombre</label>
+            <input type="text" class="form-control" style="border-radius:10px; border:1px solid #ff80ab;" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" style="color:#ff4081;">Descripción</label>
+            <textarea class="form-control" style="border-radius:10px; border:1px solid #ff80ab;" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" style="color:#ff4081;">Disponibilidad</label>
+            <select class="form-select" style="border-radius:10px; border:1px solid #ff80ab;" required>
+              <option value="Disponible">Disponible</option>
+              <option value="No Disponible">No Disponible</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" style="color:#ff4081;">Imagen</label>
+            <input type="file" class="form-control" style="border-radius:10px; border:1px solid #ff80ab;" required>
+          </div>
+          <button type="submit" class="btn btn-success btn-lg shadow">Guardar Categoría</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lista de Categorías -->
+    <div class="card">
+      <div class="card-header text-white" style="background-color:#ff80ab;">Categorías existentes</div>
+      <div class="card-body" style="background: #ffffffc9;">
+        <table class="table table-bordered table-striped shadow-sm">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Disponibilidad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Ejemplos estáticos -->
+            <tr>
+              <td>1</td>
+              <td>Dulces</td>
+              <td>Disponible</td>
+              <td>Activo</td>
+              <td>
+                <button class="btn btn-warning btn-sm">Desactivar</button>
+                <button class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Bebidas</td>
+              <td>No Disponible</td>
+              <td>Inactivo</td>
+              <td>
+                <button class="btn btn-warning btn-sm">Activar</button>
+                <button class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Snacks</td>
+              <td>Disponible</td>
+              <td>Activo</td>
+              <td>
+                <button class="btn btn-warning btn-sm">Desactivar</button>
+                <button class="btn btn-danger btn-sm">Eliminar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-3" style="background: linear-gradient(90deg, #f8d7da 0%, #fff5f5 100%); border-top: 2px solid #f5c2c7; border-radius: 10px;">
+    <div>
+      Crazy Kid Admin &copy; 2025 — Todos los derechos reservados |
+      <a href="#">Ayuda</a> ·
+      <a href="#">Privacidad</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
